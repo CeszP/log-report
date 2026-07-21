@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__687504e887993f1917dce258689bdd12: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\penal\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\penal\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1052, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\penal\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1037, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\penal\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\penal\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 656, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__38tzztt__env --project-directory C:\Users\penal\Downloads\fix-task-broken\log-report\environment -f C:\Users\penal\AppData\Local\Temp\tmp0ddgiu9z\log-report__38TZztt__env-docker-compose-resources.json -f C:\Users\penal\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\penal\AppData\Local\Temp\tmp0449le9m\docker-compose-environment.json -f C:\Users\penal\AppData\Local\Temp\tmpiacrr4a8\docker-compose-mounts.json cp main:/app/report.json jobs\2026-07-20__18-42-53\log-report__38TZztt\artifacts\app\report.json. Return code: 1. Stdout:  log-report__38tzztt__env-main-1 Copying log-report__38tzztt__env-main-1:/app/report.json to jobs\2026-07-20__18-42-53\log-report__38TZztt\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container 43a0a7dd39d40fe46446dec6ed308678410adc7d5647b159875e13c5b71193fe
+. Stderr: None. 
